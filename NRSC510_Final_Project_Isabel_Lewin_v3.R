@@ -192,7 +192,7 @@ ggplot(pca_scree, aes(x = PC, y = Eigenvalue)) +
 
 
 # now I am going to make biplots to visualize the spread of my data with PCA
-# biplot that overlays PC1 and PC2 
+# biplot that overlays PC1 and PC2 with colour overlay for treatment 
 biplot_PCA_12 <- ggbiplot(static_microglia_non_red_pca,
                            groups = static_microglia_non_red$Treatment,
                            ellipse = TRUE,
@@ -202,8 +202,8 @@ biplot_PCA_12 <- ggbiplot(static_microglia_non_red_pca,
                            alpha = 0.4,
                            repel = TRUE, 
                            vector.args = list(linewidth = 0.3)) +
-                    scale_color_manual(values = c(CON = "darkorange", COLD = "cornflowerblue")) +
-                    scale_fill_manual(values = c(CON = "darkorange", COLD = "cornflowerblue")) +
+                    scale_color_manual(values = c(CON = "#E69F00", COLD = "#0072b2")) +
+                    scale_fill_manual(values = c(CON = "#E69F00", COLD = "#0072b2")) +
                     guides(shape = "none") +
                     theme_minimal() +
                     labs(title = "Biplot of PC1 and PC2",
@@ -217,6 +217,25 @@ biplot_PCA_12
 library(svglite)
 ggsave("biplot_PC1_PC2.svg", biplot_PCA_12, width = 4, height = 6)
 
+# biplot that overlays PC1 and PC2 with colour overlay for sex 
+biplot_PCA_12_sex <- ggbiplot(static_microglia_non_red_pca,
+                          groups = static_microglia_non_red$Sex,
+                          ellipse = TRUE,
+                          var.axes = TRUE,
+                          varname.size = 2,
+                          varname.adjust = 2,
+                          alpha = 0.4,
+                          repel = TRUE, 
+                          vector.args = list(linewidth = 0.3)) +
+  scale_color_manual(values = c(F = "#cc79a7", M = "cornflowerblue")) +
+  scale_fill_manual(values = c(F = "#cc79a7", M = "cornflowerblue")) +
+  guides(shape = "none") +
+  theme_minimal() +
+  labs(title = "Biplot of PC1 and PC2",
+       color = "Sex", fill = "Sex") +
+  coord_fixed()
+biplot_PCA_12_sex
+
 # biplot that overlays PC2 and PC3
 ggbiplot(static_microglia_non_red_pca,
          choices = c(2, 3), # specifying PCs 2 and 3
@@ -228,8 +247,8 @@ ggbiplot(static_microglia_non_red_pca,
          alpha = 0.4,
          repel = TRUE, 
          vector.args = list(linewidth = 0.3)) +
-  scale_color_manual(values = c(CON = "darkorange", COLD = "cornflowerblue")) +
-  scale_fill_manual(values = c(CON = "darkorange", COLD = "cornflowerblue")) +
+  scale_color_manual(values = c(CON = "#E69F00", COLD = "#0072b2")) +
+  scale_fill_manual(values = c(CON = "#E69F00", COLD = "#0072b2")) +
   guides(shape = "none") +
   theme_minimal() +
   labs(title = "Biplot of PC2 and PC3",
@@ -247,8 +266,8 @@ ggbiplot(static_microglia_non_red_pca,
          alpha = 0.4,
          repel = TRUE, 
          vector.args = list(linewidth = 0.3)) +
-  scale_color_manual(values = c(CON = "darkorange", COLD = "cornflowerblue")) +
-  scale_fill_manual(values = c(CON = "darkorange", COLD = "cornflowerblue")) +
+  scale_color_manual(values = c(CON = "#E69F00", COLD = "#0072b2")) +
+  scale_fill_manual(values = c(CON = "#E69F00", COLD = "#0072b2")) +
   guides(shape = "none") +
   theme_minimal() +
   labs(title = "Biplot of PC3 and PC4",
@@ -269,7 +288,7 @@ ve <- round(summary(static_microglia_non_red_pca)$importance[2, ] * 100, 1)
 fig_non_red <- plot_ly(scores_non_red,
                x = ~PC1, y = ~PC2, z = ~PC3,
                color = ~Treatment,
-               colors = c(CON = "darkorange", COLD = "cornflowerblue"),
+               colors = c(CON = "#E69F00", COLD = "#0072b2"),
                type = "scatter3d",
                mode = "markers",
                marker = list(size = 1, opacity = 0.8))
@@ -338,8 +357,8 @@ ggbiplot(static_microglia_non_red_pca,
          alpha = 0.4,
          repel = TRUE, 
          vector.args = list(linewidth = 0.3)) +
-  scale_color_manual(values = c('1' = "darkorange", '2' = "cornflowerblue")) +
-  scale_fill_manual(values = c('1' = "darkorange", '2' = "cornflowerblue")) +
+  scale_color_manual(values = c('1' = "#009e73", '2' = "#0072b2")) +
+  scale_fill_manual(values = c('1' = "#009e73", '2' = "#0072b2")) +
   guides(shape = "none") +
   theme_minimal() +
   labs(title = "Biplot of PC1 and PC2",
@@ -362,8 +381,8 @@ ggbiplot(static_microglia_non_red_pca,
          alpha = 0.4,
          repel = TRUE, 
          vector.args = list(linewidth = 0.3)) +
-  scale_color_manual(values = c('1' = "darkorange", '2' = "cornflowerblue", '3' = "mediumslateblue")) +
-  scale_fill_manual(values = c('1' = "darkorange", '2' = "cornflowerblue", '3' = "mediumslateblue")) +
+  scale_color_manual(values = c('1' = "#009e73", '2' = "#0072b2", '3' = "#d55e00")) +
+  scale_fill_manual(values = c('1' = "#009e73", '2' = "#0072b2", '3' = "#d55e00")) +
   guides(shape = "none") +
   theme_minimal() +
   labs(title = "Biplot of PC1 and PC2",
@@ -371,7 +390,9 @@ ggbiplot(static_microglia_non_red_pca,
   coord_fixed()
 
 # setting k = 4
+
 static_microglia_kmeans_4 <- kmeans(static_microglia_pc1_4, centers = 4, nstart = 25)
+
 fviz_cluster(static_microglia_kmeans_4, data = static_microglia_pc1_4)
 # creating new df with added cluster column 
 static_microglia_non_red_k4 <- static_microglia_non_red
@@ -383,11 +404,13 @@ ggbiplot(static_microglia_non_red_pca,
          var.axes = TRUE,
          varname.size = 2,
          varname.adjust = 2,
-         alpha = 0.4,
+         alpha = 0.8,
          repel = TRUE, 
          vector.args = list(linewidth = 0.3)) +
-  scale_color_manual(values = c('1' = "darkorange", '2' = "cornflowerblue", '3' = "mediumslateblue", '4' = "darkgreen")) +
-  scale_fill_manual(values = c('1' = "darkorange", '2' = "cornflowerblue", '3' = "mediumslateblue", '4' = "darkgreen")) +
+  scale_color_manual(values = c('1' = "#009e73", '2' = "#0072b2",  
+                                '3' = "#d55e00", '4' = "#f0e442")) +
+  scale_fill_manual(values = c('1' = "#009e73", '2' = "#0072b2",  
+                               '3' = "#d55e00", '4' = "#f0e442")) +
   guides(shape = "none") +
   theme_minimal() +
   labs(title = "Biplot of PC1 and PC2",
@@ -411,8 +434,10 @@ ggbiplot(static_microglia_non_red_pca,
          alpha = 0.4,
          repel = TRUE, 
          vector.args = list(linewidth = 0.3)) +
-  scale_color_manual(values = c('1' = "darkorange", '2' = "cornflowerblue", '3' = "mediumslateblue", '4' = "darkgreen", '5' = "magenta")) +
-  scale_fill_manual(values = c('1' = "darkorange", '2' = "cornflowerblue", '3' = "mediumslateblue", '4' = "darkgreen", '5' = "magenta")) +
+  scale_color_manual(values = c('1' = "#009e73", '2' = "#0072b2",  
+                                '3' = "#d55e00", '4' = "#f0e442", '5' = "#cc79a7")) +
+  scale_fill_manual(values = c('1' = "#009e73", '2' = "#0072b2",  
+                               '3' = "#d55e00", '4' = "#f0e442", '5' = "#cc79a7")) +
   guides(shape = "none") +
   theme_minimal() +
   labs(title = "Biplot of PC1 and PC2",
@@ -435,8 +460,12 @@ ggbiplot(static_microglia_non_red_pca,
          alpha = 0.4,
          repel = TRUE, 
          vector.args = list(linewidth = 0.3)) +
-  scale_color_manual(values = c('1' = "darkorange", '2' = "cornflowerblue", '3' = "mediumslateblue", '4' = "darkgreen", '5' = "magenta", '6' = "yellow")) +
-  scale_fill_manual(values = c('1' = "darkorange", '2' = "cornflowerblue", '3' = "mediumslateblue", '4' = "darkgreen", '5' = "magenta", '6' = "yellow")) +
+  scale_color_manual(values = c('1' = "#009e73", '2' = "#0072b2",  
+                                '3' = "#d55e00", '4' = "#f0e442", 
+                                '5' = "#cc79a7", '6' = "darkslateblue")) +
+  scale_fill_manual(values = c('1' = "#009e73", '2' = "#0072b2",  
+                               '3' = "#d55e00", '4' = "#f0e442", 
+                               '5' = "#cc79a7", '6' = "darkslateblue")) +
   guides(shape = "none") +
   theme_minimal() +
   labs(title = "Biplot of PC1 and PC2",
@@ -508,11 +537,8 @@ fast_dunn <- function(x, cl_list, chunk = 500) {
       cl <- cl_list[[j]]
       same <- outer(cl[rows], cl, "==")
       within_max[j]  <- max(within_max[j],  max(dmat[same]))
-      between_min[j] <- min(between_min[j], min(dmat[!same]))
-    }
-  }
-  setNames(between_min / within_max, names(cl_list))
-}
+      between_min[j] <- min(between_min[j], min(dmat[!same]))}}
+  setNames(between_min / within_max, names(cl_list))}
 # printing out Dunn index values 
 km_cl_list <- lapply(all_kmeans, function(m) m$cluster)
 round(fast_dunn(static_microglia_pc1_4, km_cl_list), 4)
@@ -615,6 +641,114 @@ pairwise.wilcox.test(static_microglia_non_red_k4$Circularity,
 # after using these statistical methods, I can be more certain that the clusters created by k-means clustering with k = 4 are separate and distinct based on certain key morphological features
 
 
+# lastly, since I am happy with k-means (k=4) clustering, I am going to create my final plots that I will use to display my data and save them
+# plotting k-means clusters (k = 4) on biplot of PC1 and PC2
+PCA_biplot_kmeans_k4_plot <- ggbiplot(static_microglia_non_red_pca,
+         groups = static_microglia_non_red_k4$Cluster,
+         var.axes = TRUE,
+         varname.size = 2,
+         varname.adjust = 2,
+         alpha = 0.8,
+         repel = TRUE, 
+         vector.args = list(linewidth = 0.3)) +
+  scale_color_manual(values = c('1' = "#009e73", '2' = "#0072b2",  
+                                '3' = "#d55e00", '4' = "#f0e442")) +
+  scale_fill_manual(values = c('1' = "#009e73", '2' = "#0072b2",  
+                               '3' = "#d55e00", '4' = "#f0e442")) +
+  guides(shape = "none") +
+  theme_minimal() +
+  labs(title = "Biplot of PC1 and PC2",
+       color = "Cluster", fill = "Cluster") +
+  theme(plot.title   = element_text(size = 22),
+        axis.title   = element_text(size = 18),
+        axis.text    = element_text(size = 16),
+        legend.title = element_text(size = 18),
+        legend.text  = element_text(size = 16)) +
+  guides(color = guide_legend(override.aes = list(size = 6, alpha = 1))) +
+  coord_fixed()
+PCA_biplot_kmeans_k4_plot
+# saving plot as PDF 
+ggsave("PCA_biplot_kmeans_k4_plot.pdf", plot = PCA_biplot_kmeans_k4_plot, width = 7, height = 9)
+
+# now I want to plot the points alone, without the arrows for better visualization
+scores_df_kmeans <- data.frame(PC1 = static_microglia_non_red_pca$x[, 1] / static_microglia_non_red_pca$sdev[1],
+                        PC2 = static_microglia_non_red_pca$x[, 2] / static_microglia_non_red_pca$sdev[2],
+                        Cluster = factor(static_microglia_non_red_k4$Cluster))
+# darker shade of each cluster color for ellipses 
+dark_cols <- c('1' = "#006b4f",   # dark green
+               '2' = "#004c7a",   # dark blue
+               '3' = "#8f3f00",   # dark orange
+               '4' = "#A69A00")   # dark yellow
+# making the biplot
+PCA_biplot_kmeans_k4_points_plot <- ggbiplot(static_microglia_non_red_pca,
+                                             groups = static_microglia_non_red_k4$Cluster,
+                                             ellipse = FALSE,       # turn off the built-in (faint) ellipses
+                                             var.axes = FALSE,
+                                             alpha = 0.8) +
+                                            scale_color_manual(values = c('1' = "#009e73", '2' = "#0072b2",
+                                                                          '3' = "#d55e00", '4' = "#f0e442")) +
+                                            guides(shape = "none") +
+                                            theme_minimal() +
+                                            labs(title = "PCA biplot with K-means clusters (k=4)", color = "Cluster") +
+                                            theme(plot.title   = element_text(size = 22),
+                                                  axis.title   = element_text(size = 18),
+                                                  axis.text    = element_text(size = 16),
+                                                  legend.title = element_text(size = 18),
+                                                  legend.text  = element_text(size = 16)) +
+                                            guides(color = guide_legend(override.aes = list(size = 6, alpha = 1))) +
+                                            coord_fixed()
+# creating a loop to add ellipses in a different colour 
+for (k in names(dark_cols)) {
+  PCA_biplot_kmeans_k4_points_plot <- PCA_biplot_kmeans_k4_points_plot +
+    stat_ellipse(data = scores_df_kmeans[scores_df_kmeans$Cluster == k, ],
+                 aes(x = PC1, y = PC2),
+                 type = "norm",          # ordinary covariance, like ggbiplot
+                 level = 0.68,
+                 color = dark_cols[k], linewidth = 1.5,
+                 inherit.aes = FALSE)}
+PCA_biplot_kmeans_k4_points_plot
+# saving plot as PDF
+ggsave("PCA_biplot_kmeans_k4_points_plot.pdf", plot = PCA_biplot_kmeans_k4_points_plot, width = 7, height = 9)
+
+# lastly I want to make a plot of the loadings (arrows) alone 
+PCA_biplot_loadings_plot <- fviz_pca_var(static_microglia_non_red_pca,
+                                                   col.var = "black",
+                                                   repel = TRUE,
+                                                   labelsize = 3) +
+  labs(title = "Static microglia PCA variable loadings", 
+       x = paste0("standardized PC1 (49.4%)"),
+       y = paste0("standardized PC2 (24.3%)")) +
+  theme_minimal() + 
+  coord_fixed()
+PCA_biplot_loadings_plot
+# saving plot as PDF
+ggsave("PCA_biplot_loadings_plot.pdf", plot = PCA_biplot_loadings_plot, width = 7, height = 9)
+# this plot is too complicated to read, so I am going to save it as an svg file without the names and edit it in inkscape to make the labels grouped/concise
+
+# creating new plot without names  
+PCA_biplot_loadings_no_names_plot <- fviz_pca_var(static_microglia_non_red_pca,
+                                                            col.var = "black",
+                                                            repel = TRUE,
+                                                            label = "none",
+                                                            labelsize = 3) +
+  labs(title = "Static microglia PCA variable loadings", 
+       x = paste0("standardized PC1 (49.4%)"),
+       y = paste0("standardized PC2 (24.3%)")) +
+  theme_minimal() + 
+  theme(plot.title   = element_text(size = 22),
+        axis.title   = element_text(size = 18),
+        axis.text    = element_text(size = 16),
+        legend.title = element_text(size = 18),
+        legend.text  = element_text(size = 16)) +
+  coord_fixed()
+PCA_biplot_loadings_no_names_plot
+# saving plot as PDF
+ggsave("PCA_biplot_loadings_no_names_plot.pdf", plot = PCA_biplot_loadings_no_names_plot, width = 7, height = 9)
+# saving as an .svg file 
+ggsave("PCA_biplot_loadings_no_names_plot.svg", plot = PCA_biplot_loadings_no_names_plot, width = 7, height = 9)
+
+
+
 # ------------------------------------------------------------------------------
 # CONDUCTING WARDD2 CLUSTERING 
 
@@ -659,6 +793,7 @@ ggplot(sil_df_wardD2, aes(x = k, y = sil, group = 1)) +
        y = "Average silhouette width") +
   theme_classic()
 # based on this analysis, k = 2 is the optimal number of clusters, followed by k = 3
+## however, these values are very low and close together (within 0.07 of each other), so it is difficult to tell which k-value is ideal
 
 # I will also calculate the Dunn index for each number of wardD2 clusters 
 ## here I am using the function created when calculating Dunn index for K-means clustering, but subbing in the wardD2 data
@@ -730,22 +865,74 @@ table(Old = static_microglia_non_red_ward_k4$Cluster,
 
 
 # plotting wardD2 clusters (k = 4) on biplot of PC1 and PC2
-ggbiplot(static_microglia_non_red_pca,
-         groups = static_microglia_non_red_ward_k4_matched$Cluster,
-         #ellipse = TRUE,
-         var.axes = TRUE,
-         varname.size = 2,
-         varname.adjust = 2,
-         alpha = 0.4,
-         repel = TRUE, 
-         vector.args = list(linewidth = 0.3)) +
-  scale_color_manual(values = c('1' = "darkorange", '2' = "cornflowerblue", '3' = "mediumslateblue", '4' = "darkgreen")) +
-  scale_fill_manual(values = c('1' = "darkorange", '2' = "cornflowerblue", '3' = "mediumslateblue", '4' = "darkgreen")) +
-  guides(shape = "none") +
-  theme_minimal() +
-  labs(title = "Biplot of PC1 and PC2",
-       color = "Cluster", fill = "Cluster") +
-  coord_fixed()
+PCA_biplot_wardd2_k4_plot <- ggbiplot(static_microglia_non_red_pca,
+                                     groups = static_microglia_non_red_ward_k4_matched$Cluster,
+                                     #ellipse = TRUE,
+                                     var.axes = TRUE,
+                                     varname.size = 2,
+                                     varname.adjust = 2,
+                                     alpha = 0.8,
+                                     repel = TRUE, 
+                                     vector.args = list(linewidth = 0.3)) +
+                              scale_color_manual(values = c('1' = "#009e73", '2' = "#0072b2", 
+                                                            '3' = "#d55e00", '4' = "#f0e442")) +
+                              scale_fill_manual(values = c('1' = "#009e73", '2' = "#0072b2", 
+                                                           '3' = "#d55e00", '4' = "#f0e442")) +
+                              guides(shape = "none") +
+                              theme_minimal() +
+                              labs(title = "Biplot of PC1 and PC2",
+                                   color = "Cluster", fill = "Cluster") +
+                              theme(plot.title   = element_text(size = 22),
+                                    axis.title   = element_text(size = 18),
+                                    axis.text    = element_text(size = 16),
+                                    legend.title = element_text(size = 18),
+                                    legend.text  = element_text(size = 16)) +
+                              guides(color = guide_legend(override.aes = list(size = 6, alpha = 1))) +
+                              coord_fixed()
+PCA_biplot_wardd2_k4_plot
+# saving plot as PDF 
+ggsave("PCA_biplot_wardd2_k4_plot.pdf", plot = PCA_biplot_wardd2_k4_plot, width = 7, height = 9)
+
+# now I want to plot the points alone, without the arrows
+scores_df <- data.frame(PC1 = static_microglia_non_red_pca$x[, 1] / static_microglia_non_red_pca$sdev[1],
+                        PC2 = static_microglia_non_red_pca$x[, 2] / static_microglia_non_red_pca$sdev[2],
+                        Cluster = factor(static_microglia_non_red_ward_k4_matched$Cluster))
+# darker shade of each cluster color for ellipses 
+dark_cols <- c('1' = "#006b4f",   # dark green
+               '2' = "#004c7a",   # dark blue
+               '3' = "#8f3f00",   # dark orange
+               '4' = "#A69A00")   # dark yellow
+# making the biplot
+PCA_biplot_wardd2_k4_points_plot <- ggbiplot(static_microglia_non_red_pca,
+                                             groups = static_microglia_non_red_ward_k4_matched$Cluster,
+                                             ellipse = FALSE,       # turn off the built-in (faint) ellipses
+                                             var.axes = FALSE,
+                                             alpha = 0.8) +
+                                             scale_color_manual(values = c('1' = "#009e73", '2' = "#0072b2",
+                                                                            '3' = "#d55e00", '4' = "#f0e442")) +
+                                             guides(shape = "none") +
+                                             theme_minimal() +
+                                             labs(title = "PCA biplot with WardD2 clusters (k=4)", color = "Cluster") +
+                                             theme(plot.title   = element_text(size = 22),
+                                                    axis.title   = element_text(size = 18),
+                                                    axis.text    = element_text(size = 16),
+                                                    legend.title = element_text(size = 18),
+                                                    legend.text  = element_text(size = 16)) +
+                                             guides(color = guide_legend(override.aes = list(size = 6, alpha = 1))) +
+                                             coord_fixed()
+# creating a loop to add ellipses in a different colour 
+for (k in names(dark_cols)) {
+  PCA_biplot_wardd2_k4_points_plot <- PCA_biplot_wardd2_k4_points_plot +
+    stat_ellipse(data = scores_df[scores_df$Cluster == k, ],
+                 aes(x = PC1, y = PC2),
+                 type = "norm",          # ordinary covariance, like ggbiplot
+                 level = 0.68,
+                 color = dark_cols[k], linewidth = 1.5,
+                 inherit.aes = FALSE)}
+PCA_biplot_wardd2_k4_points_plot
+# saving plot as PDF
+ggsave("PCA_biplot_wardd2_k4_points_plot.pdf", plot = PCA_biplot_wardd2_k4_points_plot, width = 7, height = 9)
+# I will visualize these plots beside the loadings plots I made for PCA (called: PCA_biplot_loadings_plot and PCA_biplot_loadings_no_names_plot)
 
 # now I will perform statistical tests to evaluate the differences between clusters
 ## I will examine how similar each cluster is based on different variables 
@@ -814,7 +1001,6 @@ pairwise.wilcox.test(static_microglia_non_red_ward_k4_matched$Circularity,
 
 # I will be using the umap function from the uwot package 
 umap_embedding <- umap(static_microglia_pc1_4, n_neighbors = 30, min_dist = 0.1, n_components = 2)
-View(umap_embedding)
 
 #####umap_embedding <- umap(static_microglia_non_red[,-c(1:7)], n_neighbors = 50, min_dist = 0.1, n_components = 2)
 # storing the UMAP components in a dataframe along with categorical variables (sex and treatment)
@@ -828,17 +1014,40 @@ head(umap_df)
 
 # visualizing UMAP data using ggplot 
 ## colouring points by treatment  
-ggplot(umap_df, aes(x = UMAP1, y = UMAP2, color = Treatment)) +
-  geom_point(alpha = 1, size = 1) +
-  scale_color_manual(values = c(CON = "#E69F00", COLD = "skyblue")) +
-  theme_minimal() +
-  labs(title = "UMAP Projection")
+UMAP_treatment_plot <- ggplot(umap_df, aes(x = UMAP1, y = UMAP2, color = Treatment)) +
+                              geom_point(alpha = 1, size = 1) +
+                              scale_color_manual(values = c(CON = "#E69F00", COLD = "#0072b2")) +
+                              theme_minimal() +
+                              theme(plot.title   = element_text(size = 22),
+                                    axis.title   = element_text(size = 18),
+                                    axis.text    = element_text(size = 16),
+                                    legend.title = element_text(size = 18),
+                                    legend.text  = element_text(size = 16)) +
+                              labs(title = "UMAP projection with cold stress treatment overlay") + 
+                              guides(color = guide_legend(override.aes = list(size = 6, alpha = 1))) +
+                              coord_fixed()
+UMAP_treatment_plot
+# saving as PDF 
+ggsave("UMAP_treatment_plot.pdf", plot = UMAP_treatment_plot, width = 11, height = 8)
+
+
 ## colouring points by sex  
-ggplot(umap_df, aes(x = UMAP1, y = UMAP2, color = Sex)) +
-  geom_point(alpha = 1, size = 1) +
-  scale_color_manual(values = c(F = "hotpink1", M = "steelblue1")) +
-  theme_minimal() +
-  labs(title = "UMAP Projection")
+UMAP_sex_plot <- ggplot(umap_df, aes(x = UMAP1, y = UMAP2, color = Sex)) +
+                        geom_point(alpha = 1, size = 1) +
+                        scale_color_manual(values = c(F = "#cc79a7", M = "cornflowerblue")) +
+                        theme_minimal() +
+                        theme(plot.title   = element_text(size = 22),
+                              axis.title   = element_text(size = 18),
+                              axis.text    = element_text(size = 16),
+                              legend.title = element_text(size = 18),
+                              legend.text  = element_text(size = 16)) +
+                        labs(title = "UMAP projection with sex overlay")+
+                        guides(color = guide_legend(override.aes = list(size = 6, alpha = 1))) +
+                        coord_fixed()
+
+UMAP_sex_plot
+# saving as PDF 
+ggsave("UMAP_sex_plot.pdf", plot = UMAP_sex_plot, width = 11, height = 8)
 # UMAP dimensionality reduction produces a much different spread of my data than PCA did (discrete clusters of points)
 ## however, no obvious patterns/cluster differences emerge when overlaying plots with treatment or sex variables
 
@@ -867,12 +1076,22 @@ umap_df_kmeans_k4 <- data.frame(
   Treatment = static_microglia_non_red$Treatment,
   Morphology = static_microglia_non_red_k4_names$Morphology)
 ## plotting UMAP with clusters overlaid
-ggplot(umap_df_kmeans_k4, aes(x = UMAP1, y = UMAP2, color = Morphology)) +
-  geom_point(alpha = 1, size = 1) +
-  scale_color_manual(values = c('ameboid' = "darkorange", 'ramified' = "cornflowerblue", 'rod-like' = "mediumslateblue", 'intermediate' = "darkgreen")) +
-  theme_minimal() +
-  labs(title = "UMAP Projection")+
-  coord_fixed()
+UMAP_kmeans4_plot <- ggplot(umap_df_kmeans_k4, aes(x = UMAP1, y = UMAP2, color = Morphology)) +
+                     geom_point(alpha = 1, size = 1) +
+                     scale_color_manual(values = c('ameboid' = "#009e73", 'ramified' = "#0072b2", 
+                                                   'rod-like' = "#d55e00", 'intermediate' = "#f0e442")) +
+                     theme_minimal() +
+                     labs(title = "UMAP projection with K-means clusters (k=4)")+
+                     theme(plot.title   = element_text(size = 22),
+                            axis.title   = element_text(size = 18),
+                            axis.text    = element_text(size = 16),
+                            legend.title = element_text(size = 18),
+                            legend.text  = element_text(size = 16)) +
+                     guides(color = guide_legend(override.aes = list(size = 6, alpha = 1))) +
+                     coord_fixed()
+UMAP_kmeans4_plot
+# saving plot as PDF 
+ggsave("UMAP_kmeans4_plot.pdf", plot = UMAP_kmeans4_plot, width = 11, height = 8)
 
 # plotting with cluster overlay from wardD2 k = 4 
 ## creating new df with cluster column 
@@ -883,11 +1102,22 @@ umap_df_wardD2_k4 <- data.frame(
   Treatment = static_microglia_non_red$Treatment,
   Morphology = static_microglia_non_red_ward_k4_matched_names$Morphology)
 ## plotting UMAP with clusters overlaid
-ggplot(umap_df_wardD2_k4, aes(x = UMAP1, y = UMAP2, color = Morphology)) +
-  geom_point(alpha = 1, size = 1) +
-  scale_color_manual(values = c('ameboid' = "darkorange", 'ramified' = "cornflowerblue", 'rod-like' = "mediumslateblue", 'intermediate' = "darkgreen")) +
-  theme_minimal() +
-  labs(title = "UMAP Projection")
+UMAP_wardd2_k4_plot <- ggplot(umap_df_wardD2_k4, aes(x = UMAP1, y = UMAP2, color = Morphology)) +
+                       geom_point(alpha = 1, size = 1) +
+                       scale_color_manual(values = c('ameboid' = "#009e73", 'ramified' = "#0072b2", 
+                                                     'rod-like' = "#d55e00", 'intermediate' = "#f0e442")) +
+                       theme_minimal() +
+                       labs(title = "UMAP projection with WardD2 clusters (k=4)") +
+                       theme(plot.title   = element_text(size = 22),
+                            axis.title   = element_text(size = 18),
+                            axis.text    = element_text(size = 16),
+                            legend.title = element_text(size = 18),
+                            legend.text  = element_text(size = 16)) +
+                        guides(color = guide_legend(override.aes = list(size = 6, alpha = 1))) +
+                        coord_fixed()
+UMAP_wardd2_k4_plot
+# saving plot as PDF 
+ggsave("UMAP_wardd2_k4_plot.pdf", plot = UMAP_wardd2_k4_plot, width = 11, height = 8)
 
 # looking to see what variables are representing more highly on different regions of the UMAP plot
 morph_data <- static_microglia_non_red[, -c(1:7)]  # numeric variables only 
@@ -899,15 +1129,22 @@ plot_df <- data.frame(UMAP1 = umap_embedding[s, 1],
 plot_long <- pivot_longer(plot_df, cols = -c(UMAP1, UMAP2),
                           names_to = "Variable", values_to = "Value")
 # plotting with ggplot 
-ggplot(plot_long, aes(UMAP1, UMAP2, color = Value)) +
-  geom_point(size = 0.2) +
-  scale_color_viridis_c(limits = c(-2, 2), oob = scales::squish) +
-  facet_wrap(~Variable) +
-  theme_minimal()
+UMAP_variable_spread_plot <- ggplot(plot_long, aes(UMAP1, UMAP2, color = Value)) +
+                                    geom_point(size = 0.2) +
+                                    scale_color_viridis_c(limits = c(-2, 2), oob = scales::squish) +
+                                    facet_wrap(~Variable) +
+                                    theme_minimal() + 
+                                    theme(plot.title   = element_text(size = 22),
+                                          axis.title   = element_text(size = 16),
+                                          legend.title = element_text(size = 16),
+                                          strip.text   = element_text(size = 16))
+UMAP_variable_spread_plot
 # in summary: 
 ## variables including area, perimeter and branches are high on the right side of the plot 
 ## circularity is high on the lower left side 
 ## max and mean branch length are high on the top left 'tail'
+# saving plot as PDF 
+ggsave("UMAP_variable_spread_plot.pdf", plot = UMAP_variable_spread_plot, width = 11, height = 7)
 
 # creating a 3D umap to visualize my data in 3 dimensions
 umap_embedding_3D <- umap(static_microglia_pc1_4, n_neighbors = 30, min_dist = 0.1, n_components = 3)
@@ -923,7 +1160,8 @@ umap_df_kmeans_k4_3D <- data.frame(UMAP1   = umap_embedding_3D[, 1],
 umap_3D_kmeans <- plot_ly(umap_df_kmeans_k4_3D,
                x = ~UMAP1, y = ~UMAP2, z = ~UMAP3,
                color = ~Morphology,
-               colors =(values = c('ameboid' = "darkorange", 'ramified' = "cornflowerblue", 'rod-like' = "mediumslateblue", 'intermediate' = "darkgreen")),
+               colors =(values = c('ameboid' = "#009e73", 'ramified' = "#0072b2", 
+                                   'rod-like' = "#d55e00", 'intermediate' = "#f0e442")),
                type = "scatter3d",
                mode = "markers",
                marker = list(size = 1, opacity = 0.8))
