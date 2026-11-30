@@ -48,34 +48,24 @@ umap_df_synthetic <- data.frame(
 head(umap_df)
 
 # plotting UMAP using ggplot 
-ggplot(umap_df_synthetic, aes(x = UMAP1, y = UMAP2, color = Morphology)) +
+UMAP_synthetic_data_kmeans_clusters <- ggplot(umap_df_synthetic, aes(x = UMAP1, y = UMAP2, color = Morphology)) +
   geom_point(alpha = 1, size = 1) +
-  scale_color_manual(values = c('ameboid' = "darkorange", 'ramified' = "cornflowerblue", 'rod-like' = "mediumslateblue", 'intermediate' = "darkgreen")) +
+  scale_color_manual(values = c('ameboid' = "#009e73", 'ramified' = "#0072b2", 
+                                'rod-like' = "#d55e00", 'intermediate' = "#f0e442")) +
   theme_minimal() +
-  labs(title = "UMAP Projection")+
+  theme(plot.title   = element_text(size = 22),
+        axis.title   = element_text(size = 18),
+        axis.text    = element_text(size = 16),
+        legend.title = element_text(size = 18),
+        legend.text  = element_text(size = 16)) +
+  labs(title = "UMAP projection of synthetic microglia morphology data") +
+  guides(color = guide_legend(override.aes = list(size = 6, alpha = 1))) +
   coord_fixed()
+UMAP_synthetic_data_kmeans_clusters
+# saving as PDF
+ggsave("UMAP_synthetic_data_kmeans_clusters.pdf", plot = UMAP_synthetic_data_kmeans_clusters, width = 11, height = 8)
 
 
-# ------------------------------------------------------------------------------
-#PLOTTING IN PCA SPACE
 
-# biplot that overlays PC1 and PC2
-ggbiplot(synthetic_data,
-         choices = c(1, 2), # specifying PCs 1 and 1
-         groups = synthetic_data$Morphology,
-         ellipse = TRUE,
-         var.axes = TRUE,
-         varname.size = 2,
-         varname.adjust = 2,
-         alpha = 0.4,
-         repel = TRUE, 
-         vector.args = list(linewidth = 0.3)) +
-  scale_color_manual(values = c('ameboid' = "darkorange", 'ramified' = "cornflowerblue", 'rod-like' = "mediumslateblue", 'intermediate' = "darkgreen")) +
-  scale_fill_manual(values = c('ameboid' = "darkorange", 'ramified' = "cornflowerblue", 'rod-like' = "mediumslateblue", 'intermediate' = "darkgreen")) +
-  guides(shape = "none") +
-  theme_minimal() +
-  labs(title = "Biplot of PC2 and PC3",
-       color = "Treatment", fill = "Treatment") +
-  coord_fixed()
 
 

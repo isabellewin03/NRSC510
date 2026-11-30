@@ -12,6 +12,7 @@
 #install.packages("fastcluster") # for faster heirarchical clustering
 #install.packages("uwot") # for umap 
 #install.packages('tidyverse')
+#install.packages("svglite") # to save files as .svg for editing in an SVG file editor
 
 
 # loading packages that I will use for this project
@@ -21,6 +22,7 @@ library(tidyr)
 library(ggplot2)
 library(ggbiplot)
 library(factoextra)
+library(svglite)
 library(MASS)
 library(plotly)
 library(corrplot)
@@ -168,7 +170,7 @@ glimpse(static_microglia_non_red)
 
 # now that I have removed these highly correlated variables from my dataset, I am going to perform PCA again using the steps from above 
 static_microglia_non_red_pca <- prcomp(static_microglia_non_red[,-c(1:7)], 
-                                   scale = FALSE)
+                                       scale = FALSE)
 
 # generating a scree plot to help me decide how many components to retain in my analysis 
 fviz_eig(static_microglia_non_red_pca, 
@@ -193,48 +195,61 @@ ggplot(pca_scree, aes(x = PC, y = Eigenvalue)) +
 
 # now I am going to make biplots to visualize the spread of my data with PCA
 # biplot that overlays PC1 and PC2 with colour overlay for treatment 
-biplot_PCA_12 <- ggbiplot(static_microglia_non_red_pca,
+biplot_PCA_treatment_PC12 <- ggbiplot(static_microglia_non_red_pca,
                            groups = static_microglia_non_red$Treatment,
-                           ellipse = TRUE,
-                           var.axes = TRUE,
+                           ellipse = FALSE,
+                           var.axes = FALSE,
                            varname.size = 2,
                            varname.adjust = 2,
-                           alpha = 0.4,
+                           alpha = 0.8,
                            repel = TRUE, 
                            vector.args = list(linewidth = 0.3)) +
                     scale_color_manual(values = c(CON = "#E69F00", COLD = "#0072b2")) +
                     scale_fill_manual(values = c(CON = "#E69F00", COLD = "#0072b2")) +
                     guides(shape = "none") +
                     theme_minimal() +
-                    labs(title = "Biplot of PC1 and PC2",
+                    theme(plot.title   = element_text(size = 22),
+                          axis.title   = element_text(size = 18),
+                          axis.text    = element_text(size = 16),
+                          legend.title = element_text(size = 18),
+                          legend.text  = element_text(size = 16)) +
+                    guides(color = guide_legend(override.aes = list(size = 6, alpha = 1))) +
+                    labs(title = "Biplot of static microglia PC1 and PC2",
                          color = "Treatment", fill = "Treatment") +
                     coord_fixed()
-biplot_PCA_12
+biplot_PCA_treatment_PC12
 
-# saving biplot as an svg file so I can edit the positioning of the variable labels which are currently overlapping in R 
-## when I need to do edit the labels on the other plots, I will use these same lines of code
-#install.packages("svglite")
-library(svglite)
-ggsave("biplot_PC1_PC2.svg", biplot_PCA_12, width = 4, height = 6)
+# saving plot as PDF 
+ggsave("biplot_PCA_treatment_PC12.pdf", biplot_PCA_treatment_PC12, width = 7, height = 9)
+# this version does not contain loadings arrows, however, that can be added by adjusting var.axes = TRUE
+## if this is performed, the labels will overlap, so the file needs to be saved as an .svg file and edited in an SVG file editor
 
 # biplot that overlays PC1 and PC2 with colour overlay for sex 
-biplot_PCA_12_sex <- ggbiplot(static_microglia_non_red_pca,
+biplot_PCA_sex_PC12 <- ggbiplot(static_microglia_non_red_pca,
                           groups = static_microglia_non_red$Sex,
-                          ellipse = TRUE,
-                          var.axes = TRUE,
+                          ellipse = FALSE,
+                          var.axes = FALSE,
                           varname.size = 2,
                           varname.adjust = 2,
-                          alpha = 0.4,
+                          alpha = 0.8,
                           repel = TRUE, 
                           vector.args = list(linewidth = 0.3)) +
   scale_color_manual(values = c(F = "#cc79a7", M = "cornflowerblue")) +
   scale_fill_manual(values = c(F = "#cc79a7", M = "cornflowerblue")) +
   guides(shape = "none") +
   theme_minimal() +
-  labs(title = "Biplot of PC1 and PC2",
+  theme(plot.title   = element_text(size = 22),
+        axis.title   = element_text(size = 18),
+        axis.text    = element_text(size = 16),
+        legend.title = element_text(size = 18),
+        legend.text  = element_text(size = 16)) +
+  guides(color = guide_legend(override.aes = list(size = 6, alpha = 1))) +
+  labs(title = "Biplot of static microglia PC1 and PC2",
        color = "Sex", fill = "Sex") +
   coord_fixed()
-biplot_PCA_12_sex
+biplot_PCA_sex_PC12
+# saving as PDF
+ggsave("biplot_PCA_sex_PC12.pdf", biplot_PCA_sex_PC12, width = 7, height = 9)
 
 # biplot that overlays PC2 and PC3
 ggbiplot(static_microglia_non_red_pca,
@@ -1000,7 +1015,8 @@ pairwise.wilcox.test(static_microglia_non_red_ward_k4_matched$Circularity,
 ## to familiarize myself with umap functions in R, I referenced this helpful website: https://www.datanovia.com/learn/machine-learning/dimension-reduction/umap
 
 # I will be using the umap function from the uwot package 
-umap_embedding <- umap(static_microglia_pc1_4, n_neighbors = 30, min_dist = 0.1, n_components = 2)
+umap_embedding <- umap(static_microglia_pc1_4, n_neighbors = 30, 
+                       min_dist = 0.1, n_components = 2)
 
 #####umap_embedding <- umap(static_microglia_non_red[,-c(1:7)], n_neighbors = 50, min_dist = 0.1, n_components = 2)
 # storing the UMAP components in a dataframe along with categorical variables (sex and treatment)
@@ -1121,7 +1137,7 @@ ggsave("UMAP_wardd2_k4_plot.pdf", plot = UMAP_wardd2_k4_plot, width = 11, height
 
 # looking to see what variables are representing more highly on different regions of the UMAP plot
 morph_data <- static_microglia_non_red[, -c(1:7)]  # numeric variables only 
-s <- sample(nrow(morph_data), 10000)   # doing a subsample because it keeps the plotting fast
+s <- sample(nrow(morph_data), 10000)               # doing a subsample because it keeps the plotting fast
 # I am going to create plots of each variable overlaid on a separate UMAP plot 
 plot_df <- data.frame(UMAP1 = umap_embedding[s, 1],
                       UMAP2 = umap_embedding[s, 2],
@@ -1131,7 +1147,8 @@ plot_long <- pivot_longer(plot_df, cols = -c(UMAP1, UMAP2),
 # plotting with ggplot 
 UMAP_variable_spread_plot <- ggplot(plot_long, aes(UMAP1, UMAP2, color = Value)) +
                                     geom_point(size = 0.2) +
-                                    scale_color_viridis_c(limits = c(-2, 2), oob = scales::squish) +
+                                    scale_color_viridis_c(limits = c(-2, 2), 
+                                                          oob = scales::squish) +
                                     facet_wrap(~Variable) +
                                     theme_minimal() + 
                                     theme(plot.title   = element_text(size = 22),
