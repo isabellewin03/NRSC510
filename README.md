@@ -15,7 +15,7 @@ Throughout each step, I plotted data and created corresponding figures.
 **Repository Organization**
 
 The [Project_scripts folder](https://github.com/isabellewin03/NRSC510/tree/main/Project_Scripts) contains the finalized R scripts that were created for the NRSC510 final project. Below is a summary of individual script files: 
-* NRSC510_Final_Project_Isabel_Lewin_v3.R -> This is the FINAL VERSION of my analysis script. In this script, I perform data standardization, PCA and UMAP dimensionality reduction, and both K-means and WardD2 clustering (described above in Overview of Project). The data that I inputted into this script is "final-dataframe.csv" (details listed below in Dataset Information section).
+* NRSC510_Final_Project_Isabel_Lewin_v3.R → This is the FINAL VERSION of my analysis script. In this script, I perform data standardization, PCA and UMAP dimensionality reduction, and both K-means and WardD2 clustering (described above in Overview of Project). The data that I inputted into this script is "final-dataframe.csv" (details listed below in Dataset Information section).
 * NRSC510_Final_Project_Synthetic_Data_Isabel_Lewin.R -> This is a script file that I created to analyze a synthetic dataset created by the large language model Claude ...
 
 The [Old_Project_Scripts folder](https://github.com/isabellewin03/NRSC510/tree/main/Old_Project_Scripts) contains old versions of R scripts created when generating code for my final analysis pipeline. I created three iterations of this script using slightly different inputs and have kept the two OUTDATED versions here for documentation. These scripts ARE NOT the final analysis scripts.
