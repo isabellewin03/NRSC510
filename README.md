@@ -10,7 +10,9 @@ Summary of my analysis pipeline:
 3) K-means clustering
 4) WardD2 clustering
 5) Uniform manifold projection and approximation (UMAP) as a second method of dimensionality reduction
-Throughout each step, I plotted data and created corresponding figures. 
+Throughout each step, I plotted data and created corresponding figures.
+
+To replicate this pipeline, read through the entire README file to obtain an understanding of the organization and methodology. Once finished, open the [Analysis Script Version 3 (final version)](https://github.com/isabellewin03/NRSC510/blob/main/Project_Scripts/NRSC510_Final_Project_Isabel_Lewin_v3.R) and read in "final-dataframe.csv" or your desired data file.
 
 
 **Repository Organization**
@@ -43,6 +45,8 @@ This project was conducted using R version 4.6.1 (2026-06-24).
 
 <details>
 <summary>Click here to view R Session and package information/versions</summary>
+R Session Information: 
+
 R version 4.6.1 (2026-06-24)
 Platform: aarch64-apple-darwin23
 Running under: macOS Tahoe 26.5.2
@@ -80,8 +84,11 @@ loaded via a namespace (and not attached):
 [61] systemfonts_1.3.2  
 </details>
 
+**File Naming Conventions**
+
+File names were created using Snake_Case. Script files include the version, which can be referenced in this README file for full details. "final-dataframe.csv" was named by Alex Lawson and remains the same as her original naming. Other data file names are created to be as descriptive of the data as possible while remaining concise.
 
 
-**Other information**
+**Other Information**
 
 Link to Borealis Dataverse site containing the project proposal, raw data, and more: [Dataverse-IL-NRSC510](https://demo.borealisdata.ca/dataverse/Dataverse-IL-NRSC510)
