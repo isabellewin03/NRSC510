@@ -42,7 +42,8 @@ With the exception of the "final-dataframe.csv" file, the scripts and data files
 This project was conducted using R version 4.6.1 (2026-06-24). 
 
 <details>
-<summary>Click to view R Session & Package Info</summary>
+<summary>Click here to view R Session and package information/versions</summary>
+R version 4.6.1 (2026-06-24)
 Platform: aarch64-apple-darwin23
 Running under: macOS Tahoe 26.5.2
 
@@ -82,4 +83,5 @@ loaded via a namespace (and not attached):
 
 
 **Other information**
+
 Link to Borealis Dataverse site containing the project proposal, raw data, and more: [Dataverse-IL-NRSC510](https://demo.borealisdata.ca/dataverse/Dataverse-IL-NRSC510)
