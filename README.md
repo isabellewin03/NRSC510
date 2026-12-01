@@ -53,27 +53,11 @@ The [Old_Project_Scripts folder](https://github.com/isabellewin03/NRSC510/tree/m
 
 ### **Author Information**
 
-Position: Project Author (created analysis scripts and synthetic dataset stored in this repository)
+**Name: Isabel Lewin**, position: Project Author (created analysis scripts and synthetic dataset stored in this repository), institution: University of British Columbia, email: ilewin@student.ubc 
 
-Name: Isabel Lewin
+**Name: Alex Lawson**, position: Dataset Creator (created "final-dataframe.csv"), institution: University of British Columbia 
 
-Institution: University of British Columbia 
-
-Email: ilewin@student.ubc 
-
-
-Position: Dataset Creator (created "final-dataframe.csv")
-
-Name: Alex Lawson
-
-Institution: University of British Columbia 
-
-
-Position: Principal Investigator 
-
-Name: Dr. Jessica Rosin 
-
-Institution: University of British Columbia 
+**Name: Dr. Jessica Rosin**, position: Principal Investigator, institution: University of British Columbia 
 
 ### **License Information**
 
