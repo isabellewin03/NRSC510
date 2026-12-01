@@ -1,8 +1,8 @@
-### **NRSC510 Final Project: Investigating Changes in Fetal Microglial Morphology in Response to Maternal Sleep Disruption**
+# **NRSC510 Final Project: Investigating Changes in Fetal Microglial Morphology in Response to Maternal Sleep Disruption**
 
 **Author: Isabel Lewin**
 
-# **Overview of Project Goals and Analysis Pipeline**
+### **Overview of Project Goals and Analysis Pipeline**
 
 The goal of this project was to analyze fetal microglial morphology data to examine the effects of cold stress treatment and sex on morphological state. To carry out this goal, I analyzed data in R and created an R script to reduce data dimensionality, perform clustering and visualize my data using various plotting tools. 
 Summary of my analysis pipeline:
@@ -16,7 +16,7 @@ Throughout each step, I plotted data and created corresponding figures.
 To replicate this pipeline, read through the entire README file to obtain an understanding of the organization and methodology. Once finished, open the [Analysis Script Version 3 (final version)](https://github.com/isabellewin03/NRSC510/blob/main/Project_Scripts/NRSC510_Final_Project_Isabel_Lewin_v3.R) and read in "final-dataframe.csv" or your desired data file.
 
 
-# **Repository Organization**
+### **Repository Organization**
 
 Overview of repository organization
 
@@ -32,7 +32,7 @@ The [Old_Project_Scripts folder](https://github.com/isabellewin03/NRSC510/tree/m
 * **NRSC510_Final_Project_Isabel_Lewin_v1.R** → This is the first version of my script file. Here, I ran my analysis pipeline on only the first THREE principal components (PCs) from my PCA step. After conducting this analysis, I determined that this was not enough PCs to include, so I copied the script file and updated it to create version 2 (listed below). I have kept this file in my repository for documentation, but it IS NOT the final analysis script file. 
 * **NRSC510_Final_Project_Isabel_Lewin_v2.R** → This is the second version of my script file. Here, I ran my analysis pipeline on the first four principal components, however, this time I included a rare numeric variable (Quadruple points) that essentially functioned as a categorical variable, as very fetal microglia have quadruple points. Therefore, in my final analysis script, I created a copy of version 2 and removed Quadruple points before completing my analysis.
 
-# **Author Information**
+### **Author Information**
 
 Position: Project Author (created analysis scripts and synthetic dataset stored in this repository)
 Name: Isabel Lewin
@@ -47,13 +47,13 @@ Position: Principal Investigator
 Name: Dr. Jessica Rosin 
 Institution: University of British Columbia 
 
-# **License Information**
+### **License Information**
 
 With the exception of the "final-dataframe.csv" file, the scripts and data files stored in this repository are licensed under the Attribution-NonCommercial Creative Commons (CC BY-NC 4.0) license. This means that others are permitted to utilize (copy, distribute, adapt, etc.) these materials as long as they provide attribution to the creator (Isabel Lewin) and do not use the material primarily for commercial advantage or monetary compensation. I chose this license as I would like for my code and analysis pipeline to be used for educational and non-profit purposes. Throughout the process of developing my script file, I relied on other resources, including online workbooks, video tutorials, coding help forums, my TAs and Professors, and more, to complete my analysis. In the same way that I learned from those resources, I be very happy for my code and thought process to be used by others with the same motivation and passion to learn and try their best at coding. In contrary, I do not wish for my code and thought process to be utilized for commercial or monetary purposes.
 
 _**Exception**_: "final-dataframe.csv" is not included under the CC BY-NC license because it has not been licensed by Alex Lawson, the original creator. For that reason, I cannot place any license on it myself, and must leave it unlicensed as she has done.
 
-# **Software and Tools Used**
+### **Software and Tools Used**
 
 This project was conducted using R version 4.6.1 (2026-06-24). 
 
@@ -98,14 +98,14 @@ loaded via a namespace (and not attached):
 [61] systemfonts_1.3.2  
 </details>
 
-# **File Naming Conventions**
+### **File Naming Conventions**
 
 File names were created using Snake_Case. Script files include the version, which can be referenced in this README file for full details. "final-dataframe.csv" was named by Alex Lawson and remains the same as her original naming. Other data file names are created to be as descriptive of the data as possible while remaining concise.
 
-# **Acknowledgements**
+### **Acknowledgements**
 
 I would like to thank Alex Lawson and Dr. Jessica Rosin for allowing me to utilize the dataset "final-dataframe.csv" for this project. Additionally, I would like to thank my NRSC510 instructors, Dr. Jeffrey LeDue and Dr. Timothy Murphy, and my NRSC510 tutor, Margo Kapustina, for their guidance and support in carrying out this project.
 
-# **Other Information**
+### **Other Information**
 
 Link to Borealis Dataverse site containing the project proposal, raw data, and more: [Dataverse-IL-NRSC510](https://demo.borealisdata.ca/dataverse/Dataverse-IL-NRSC510)
