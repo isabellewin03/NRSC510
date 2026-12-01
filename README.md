@@ -100,6 +100,9 @@ loaded via a namespace (and not attached):
 
 File names were created using Snake_Case. Script files include the version, which can be referenced in this README file for full details. "final-dataframe.csv" was named by Alex Lawson and remains the same as her original naming. Other data file names are created to be as descriptive of the data as possible while remaining concise.
 
+**Acknowledgements**
+
+I would like to thank Alex Lawson and Dr. Jessica Rosin for allowing me to utilize the dataset "final-dataframe.csv" for this project. Additionally, I would like to thank my NRSC510 instructors, Dr. Jeffrey LeDue and Dr. Timothy Murphy, and my NRSC510 tutor, Margo Kapustina, for their guidance and support in carrying out this project.
 
 **Other Information**
 
