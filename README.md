@@ -1,6 +1,14 @@
 # **NRSC510 Final Project: Investigating Changes in Fetal Microglial Morphology in Response to Maternal Sleep Disruption**
 
-**Author: Isabel Lewin**
+###**Author: Isabel Lewin**
+
+### **Author Information**
+
+**Name: Isabel Lewin**, position: Project Author (created analysis scripts and synthetic dataset stored in this repository), institution: University of British Columbia, email: ilewin@student.ubc 
+
+**Name: Alex Lawson**, position: Dataset Creator (created "final-dataframe.csv"), institution: University of British Columbia 
+
+**Name: Dr. Jessica Rosin**, position: Principal Investigator, institution: University of British Columbia 
 
 ### **Overview of Project Goals and Analysis Pipeline**
 
@@ -67,15 +75,6 @@ _Other files:_
 * **LICENSE** → This file contains the full Attribution-NonCommercial Creative Commons (CC BY-NC 4.0) license information for this project, which allows this information to be directly embedded in this GitHub repository. Justification for my choice of CC BY-NC 4.0 license is described below, in the _**License Information**_ section.
 * **NRSC510.Rproj** → This is the R project file that contains the workspace that I used for my analysis in R.
 * **.gitignore** → This is a plain text file used to direct Git to which files or folders to ignore in my project.
-
-
-### **Author Information**
-
-**Name: Isabel Lewin**, position: Project Author (created analysis scripts and synthetic dataset stored in this repository), institution: University of British Columbia, email: ilewin@student.ubc 
-
-**Name: Alex Lawson**, position: Dataset Creator (created "final-dataframe.csv"), institution: University of British Columbia 
-
-**Name: Dr. Jessica Rosin**, position: Principal Investigator, institution: University of British Columbia 
 
 ### **License Information**
 
