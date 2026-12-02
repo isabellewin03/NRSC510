@@ -1,6 +1,6 @@
 # **NRSC510 Final Project: Investigating Changes in Fetal Microglial Morphology in Response to Maternal Sleep Disruption**
 
-###**Author: Isabel Lewin**
+### **Author: Isabel Lewin**
 
 ### **Author Information**
 
