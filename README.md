@@ -138,4 +138,4 @@ I would like to thank Alex Lawson and Dr. Jessica Rosin for allowing me to utili
 
 ### **Borealis Dataverse for this Project**
 
-The project proposal, presentation materials, associated figures, and more are stored in [Borealis Dataverse](https://demo.borealisdata.ca/dataverse/Dataverse-IL-NRSC510).
+To implement Open Science principles, the project proposal, presentation materials, associated figures, and more are stored in [Borealis Dataverse](https://demo.borealisdata.ca/dataverse/Dataverse-IL-NRSC510).
