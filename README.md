@@ -42,10 +42,10 @@ Throughout each step, I plotted data that were generated and created correspondi
         ├── synthetic_microglia_pc1_4.csv
     ├── Project_Scripts/
         ├── NRSC510_Final_Project_Isabel_Lewin_v3.R
-    │   ├── NRSC510_Final_Project_Synthetic_Data_Isabel_Lewin.R
+        ├── NRSC510_Final_Project_Synthetic_Data_Isabel_Lewin.R
     ├── Old_Project_Scripts/
-    │   ├── NRSC510_Final_Project_Isabel_Lewin_v1.R
-    │   ├── NRSC510_Final_Project_Isabel_Lewin_v2.R
+        ├── NRSC510_Final_Project_Isabel_Lewin_v1.R
+        ├── NRSC510_Final_Project_Isabel_Lewin_v2.R
     ├── LICENSE
     ├── NRSC510.RproJ
     ├── .gitignore
