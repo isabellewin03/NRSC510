@@ -31,9 +31,6 @@ Throughout each step, I plotted data that were generated and created correspondi
 7) OPTIONAL: if you would like to plot the synthetic dataset that I created as a comparison to the **final-dataframe.csv** results in UMAP space, please follow this step. Open the script file '**NRSC510_Final_Project_Synthetic_Data_Isabel_Lewin.R**' (found in Project_Scripts folder) and read in '**synthetic_microglia_pc1_4.csv**' (found in Datasets folder) and begin your analysis.
 8) Great! Now you're on your way to completing this analysis pipeline on your own!
 
-
-Once finished, open the [Analysis Script Version 3 (final version)](https://github.com/isabellewin03/NRSC510/blob/main/Project_Scripts/NRSC510_Final_Project_Isabel_Lewin_v3.R) and read in "final-dataframe.csv" or your desired data file.
-
 ### **Repository Organization**
 
 **Overview of Repository Structure**
