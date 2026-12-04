@@ -143,7 +143,7 @@ I would like to thank Alex Lawson and Dr. Jessica Rosin for generously allowing 
 A publication has been made using the dataset `final-dataframe.csv` in The Journal of Neuroinflammation, authored by Alex Lawson, Matthew Rosin and Dr. Jessica Rosin. 
 
 Citation: 
-Lawson, A., Rosin, M. & Rosin, J. M. Fetal microglia show region-specific and morphology-dependent sex differences in their responsiveness to prenatal maternal stress. J. Neuroinflammation https://doi.org/10.1186/s12974-026-04076-8 (2026) doi:10.1186/s12974-026-04076-8.
+Lawson, A., Rosin, M. & Rosin, J. M. Fetal microglia show region-specific and morphology-dependent sex differences in their responsiveness to prenatal maternal stress. J. Neuroinflammation https://doi.org/10.1186/s12974-026-04076-8 (2026).
 
 
 ### **AI Use Disclosure**
