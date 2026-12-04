@@ -762,8 +762,11 @@ ggsave("PCA_biplot_loadings_no_names_plot.pdf", plot = PCA_biplot_loadings_no_na
 # saving as an .svg file 
 ggsave("PCA_biplot_loadings_no_names_plot.svg", plot = PCA_biplot_loadings_no_names_plot, width = 7, height = 9)
 
-
-
+# saving my first 4 PCs as a dataframe with K-means clusters (k=4), which can be used to generate synthetic data later in this pipeline
+out <- data.frame(static_microglia_pc1_4,
+                  Cluster = static_microglia_non_red_k4$Cluster)
+write.csv(out, "pc1_4_with_kmeans_clusters.csv", row.names = FALSE)
+                     
 # ------------------------------------------------------------------------------
 # CONDUCTING WARDD2 CLUSTERING 
 
