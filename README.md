@@ -1,8 +1,8 @@
-# **NRSC510 Final Project: Investigating Changes in Fetal Microglial Morphology in Response to Maternal Sleep Disruption**
+# **NRSC510 Final Project: Investigating Changes in Fetal Microglial Morphology in Response to Maternal Cold Stress**
 
 ### **Author Information**
 
-**Name: Isabel Lewin**, position: Project Author (created analysis scripts and synthetic dataset stored in this repository), institution: University of British Columbia, email: ilewin@student.ubc 
+**Name: Isabel Lewin**, position: Project Author (created analysis scripts and synthetic dataset stored in this repository), institution: University of British Columbia, email: ilewin@student.ubc.ca 
 
 **Name: Alex Lawson**, position: Dataset Creator (created "final-dataframe.csv"), institution: University of British Columbia 
 
@@ -73,7 +73,7 @@ _Other files:_
 
 ### **License Information**
 
-With the exception of the "final-dataframe.csv" file, the scripts and data files stored in this repository are licensed under the Attribution-NonCommercial Creative Commons (CC BY-NC 4.0) license. This means that others are permitted to utilize (copy, distribute, adapt, etc.) these materials as long as they provide attribution to the creator (Isabel Lewin) and do not use the material primarily for commercial advantage or monetary compensation. I chose this license as I would like for my code and analysis pipeline to be used for educational and non-profit purposes. Throughout the process of developing my script file, I relied on other resources, including online workbooks, video tutorials, coding help forums, my TAs and Professors, and more, to complete my analysis. In the same way that I learned from those resources, I be very happy for my code and thought process to be used by others with the same motivation and passion to learn and try their best at coding. In contrary, I do not wish for my code and thought process to be utilized for commercial or monetary purposes.
+With the exception of the "final-dataframe.csv" file, the scripts and data files stored in this repository are licensed under the Attribution-NonCommercial Creative Commons (CC BY-NC 4.0) license. This means that others are permitted to utilize (copy, distribute, adapt, etc.) these materials as long as they provide attribution to the creator (Isabel Lewin) and do not use the material primarily for commercial advantage or monetary compensation. I chose this license as I would like for my code and analysis pipeline to be used for educational and non-profit purposes. Throughout the process of developing my script file, I relied on other resources, including online workbooks, video tutorials, coding help forums, my TAs and Professors, and more, to complete my analysis. In the same way that I learned from those resources, I would be very happy for my code and thought process to be used by others with the same motivation and passion to learn and try their best at coding. In contrast, I do not wish for my code and thought process to be utilized for commercial or monetary purposes.
 
 _**Exception**_: "final-dataframe.csv" is not included under the CC BY-NC license because it has not been licensed by Alex Lawson, the original creator. For that reason, I cannot place any license on it myself, and must leave it unlicensed as she has done.
 
