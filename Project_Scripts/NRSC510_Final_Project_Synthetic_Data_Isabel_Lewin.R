@@ -15,7 +15,6 @@ library(dplyr)
 library(tidyr)
 library(ggplot2)
 library(ggbiplot)
-library(plotly)
 library(uwot)
 library(tidyverse)
 
