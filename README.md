@@ -139,6 +139,13 @@ File names were created using Snake_Case for easy machine and human readability,
 
 I would like to thank Alex Lawson and Dr. Jessica Rosin for generously allowing me to use the dataset `final-dataframe.csv` for this project. Additionally, I would like to thank my NRSC510 instructors, Dr. Jeffrey LeDue and Dr. Timothy Murphy, and my NRSC510 tutor, Margo Kapustina, for their exceptional guidance and support in carrying out this project.
 
+### **Associated Publications**
+A publication has been made using the dataset `final-dataframe.csv` in The Journal of Neuroinflammation, authored by Alex Lawson, Matthew Rosin and Dr. Jessica Rosin. 
+
+Citation: 
+Lawson, A., Rosin, M. & Rosin, J. M. Fetal microglia show region-specific and morphology-dependent sex differences in their responsiveness to prenatal maternal stress. J. Neuroinflammation https://doi.org/10.1186/s12974-026-04076-8 (2026) doi:10.1186/s12974-026-04076-8.
+
+
 ### **AI Use Disclosure**
 
 The Large Language Model (LLM) Claude (Sonnet 5.5) was used during this project to generate the synthetic dataset (Synthetic_Microglia_PC1_4), to debug code and increase the efficiency of the coding process by generating code when the creator required assistance. All generated code was reviewed, tested, and modified by the author, who takes full responsibility for its accuracy.
