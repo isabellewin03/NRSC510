@@ -17,17 +17,18 @@ The goal of this project was to analyze fetal microglial morphology data to exam
 2) Principal component analysis (PCA) to reduce dimensionality
 3) K-means clustering
 4) WardD2 clustering
-5) Uniform manifold projection and approximation (UMAP) as a second method of dimensionality reduction
+5) Uniform manifold approximation and projection (UMAP) as a second method of dimensionality reduction
 6) ADDITIONAL STEP: Creation and analysis of synthetic dataset to model microglia with separated morphological clusters
-Throughout each step, I plotted data that were generated and created corresponding figures.
+
+*Note: Throughout each step, I plotted data that were generated and created corresponding figures.
 
 ### **Steps For Replication**
 1) To replicate this pipeline, please first read through the entire README file to obtain an understanding of the repository organization, datasets, analysis strategies and coding methodology.
-2) Following this, [download R](https://muug.ca/mirror/cran/) from the CRAN website. Select R version 4.6 or higher and ensure you select the correct version of R for your operating system (ie. MacOS).
+2) Following this, [download R](https://muug.ca/mirror/cran/) from the CRAN website. Select R version 4.6 or higher and ensure you select the correct version of RStudio for your operating system (e.g. MacOS).
 3) Next, [download RStudio](https://docs.posit.co/ide/user/download.html) and choose the correct version of R for your operating system.
-4) Next, download this repository to you desktop by clicking on the green button marked '<> code' and clicking on 'download ZIP'. Then open the zip files.
+4) Next, download this repository to your desktop by clicking on the green button marked '<> code' and clicking on 'download ZIP'. Then open the zip files.
 5) Next, open RStudio and create a new project from an existing directory, selecting the downloaded repository folder as your existing directory.
-6) Now, you can start to run the major portion of the analysis by opening the script file called '**NRSC510_Final_Project_Isabel_Lewin_v3.R**' (found in Project_Scripts folder) and reading in the dataset '**final-dataframe.csv**' (found in Datasets folder). Now you can begin your analysis by following the steps outlined in the commented code. This script will take you through the steps outlined above in the **Summary of analysis pipeline and coding methodology**.
+6) Now, you can start to run the major portion of the analysis by opening the NRSC510.Rproj file and the script file called '**NRSC510_Final_Project_Isabel_Lewin_v3.R**' (found in Project_Scripts folder) and reading in the dataset '**final-dataframe.csv**' (found in Datasets folder). Now you can begin your analysis by following the steps outlined in the commented code. This script will take you through the steps outlined above in the **Summary of analysis pipeline and coding methodology**.
 7) OPTIONAL: if you would like to plot the synthetic dataset that I created as a comparison to the **final-dataframe.csv** results in UMAP space, please follow this step. Open the script file '**NRSC510_Final_Project_Synthetic_Data_Isabel_Lewin.R**' (found in Project_Scripts folder) and read in '**Synthetic_Microglia_PC1_4.csv**' (found in Datasets folder) and begin your analysis. Note: if you would like to generate your own synthetic dataset, I have provided the script used to generate this dataset in this repository (Generate_Synthetic_Microglia.py).
 8) Great! Now you're on your way to completing this analysis pipeline on your own!
 
@@ -36,7 +37,7 @@ Throughout each step, I plotted data that were generated and created correspondi
 **Overview of Repository Structure**
 ```
 └── NRSC510/
-    ├── Readme.md  # Current file
+    ├── README.md  # Current file
     ├── Datasets/
         ├── final-dataframe.csv
         ├── Synthetic_Microglia_PC1_4.csv
@@ -48,7 +49,7 @@ Throughout each step, I plotted data that were generated and created correspondi
         ├── NRSC510_Final_Project_Isabel_Lewin_v1.R
         ├── NRSC510_Final_Project_Isabel_Lewin_v2.R
     ├── LICENSE
-    ├── NRSC510.RproJ
+    ├── NRSC510.Rproj
     ├── .gitignore
     |
 ```
@@ -56,7 +57,7 @@ Throughout each step, I plotted data that were generated and created correspondi
 **Detailed Repository Structure and Item Descriptions**
 
 The [Datasets folder](https://github.com/isabellewin03/NRSC510/tree/main/Datasets) contains the main dataset that I used to conduct my analysis for this project and the synthetic dataset that I generated and used in this project:
-* **final-dataframe.csv** → This is the dataframe that was utilized to conduct the majority of the analysis for this project. These data are based on a mouse model of maternal cold stress, in which pregnant mice were exposed to cold stress from embryonic dat 11.5-15.5 and embryonic day 15.5 brains were collected and processed by immunohistochemistry to label microglia via staining with IBA1 antibodies. A pipeline in ImageJ (using FracLac and AnalyzeSkeleton) was then carried out to extract morphological features from individual microglia within the hypothalamus. These data were generated by Alex Lawson from the Rosin Lab at UBC. I obtained permission from both Alex Lawson and Dr. Jessica Rosin (Principal Investigator) to use this dataset for this project. This data file is available publicly on [Alex Lawson's Microglia Cold Stress Project GitHub](https://github.com/RosinLabUBC/Microglia-Cold-Stress-Project-AL). _GitHub citation:_ Alexandra Lawson. Microglia-Cold-Stress-Project-AL. GitHub https://github.com/RosinLabUBC/Microglia-Cold-Stress-Project-AL (2026).
+* **final-dataframe.csv** → This is the dataframe that was utilized to conduct the majority of the analysis for this project. These data are based on a mouse model of maternal cold stress, in which pregnant mice were exposed to cold stress from embryonic day 11.5-15.5 and embryonic day 15.5 brains were collected and processed by immunohistochemistry to label microglia via staining with IBA1 antibodies. A pipeline in ImageJ (using FracLac and AnalyzeSkeleton) was then carried out to extract morphological features from individual microglia within the hypothalamus. These data were generated by Alex Lawson from the Rosin Lab at UBC. I obtained permission from both Alex Lawson and Dr. Jessica Rosin (Principal Investigator) to use this dataset for this project. This data file is available publicly on [Alex Lawson's Microglia Cold Stress Project GitHub](https://github.com/RosinLabUBC/Microglia-Cold-Stress-Project-AL). _GitHub citation:_ Alexandra Lawson. Microglia-Cold-Stress-Project-AL. GitHub https://github.com/RosinLabUBC/Microglia-Cold-Stress-Project-AL (2026).
 * **Synthetic_Microglia_PC1_4.csv** → This is a simulated dataset showing what microglial morphology might look like if it formed separated clusters, instead of the continuous morphology seen in final-dataframe.csv. I gave Claude (model: Sonnet 5.5) my first 4 PCs and K-means cluster labels from final-dataframe.csv and asked it to return PCs with the same number of cells per cluster, but with the clusters separated from each other. It was generated by the Python script Generate_Synthetic_Microglia.py. The cells are simulated, not measured, so the dataset is for illustration only.
 
 The [Project_scripts folder](https://github.com/isabellewin03/NRSC510/tree/main/Project_Scripts) contains the finalized R scripts that were created for the NRSC510 final project. Below is a summary of individual script files: 
@@ -66,7 +67,7 @@ The [Project_scripts folder](https://github.com/isabellewin03/NRSC510/tree/main/
 
 The [Old_Project_Scripts folder](https://github.com/isabellewin03/NRSC510/tree/main/Old_Project_Scripts) contains old iterations of R scripts created when generating code for my final analysis pipeline. I created three iterations of this script using slightly different inputs and have kept the two OUTDATED versions here for documentation. These scripts ARE NOT the final analysis scripts. Do not use these scripts to attempt to replicate the final analysis that I performed in this project. These scripts should only be used for learning purposes or to attempt an alternate method of analysis.
 * **NRSC510_Final_Project_Isabel_Lewin_v1.R** → This is the first version of my script file. Here, I ran my analysis pipeline on only the first THREE principal components (PCs) from my PCA step. After conducting this analysis, I determined that this was not enough PCs to include, so I copied the script file and updated it to create version 2 (listed below). I have kept this file in my repository for documentation, but it IS NOT the final analysis script file. 
-* **NRSC510_Final_Project_Isabel_Lewin_v2.R** → This is the second version of my script file. Here, I ran my analysis pipeline on the first four principal components, however, this time I included a rare numeric variable (Quadruple points) that essentially functioned as a categorical variable, as very fetal microglia have quadruple points. Therefore, in my final analysis script, I created a copy of version 2 and removed Quadruple points before completing my analysis.
+* **NRSC510_Final_Project_Isabel_Lewin_v2.R** → This is the second version of my script file. Here, I ran my analysis pipeline on the first four principal components, however, this time I included a rare numeric variable (Quadruple points) that essentially functioned as a categorical variable, as very few fetal microglia have quadruple points. Therefore, in my final analysis script, I created a copy of version 2 and removed Quadruple points before completing my analysis.
 
 _Other files:_ 
 * **LICENSE** → This file contains the full Attribution-NonCommercial Creative Commons (CC BY-NC 4.0) license information for this project, which allows this information to be directly embedded in this GitHub repository. Justification for my choice of CC BY-NC 4.0 license is described below, in the _**License Information**_ section.
@@ -75,7 +76,7 @@ _Other files:_
 
 ### **License Information**
 
-With the exception of the "final-dataframe.csv" file, the scripts and data files stored in this repository are licensed under the Attribution-NonCommercial Creative Commons (CC BY-NC 4.0) license. This means that others are permitted to utilize (copy, distribute, adapt, etc.) these materials as long as they provide attribution to the creator (Isabel Lewin) and do not use the material primarily for commercial advantage or monetary compensation. I chose this license as I would like for my code and analysis pipeline to be used for educational and non-profit purposes. Throughout the process of developing my script file, I relied on other resources, including online workbooks, video tutorials, coding help forums, my TAs and Professors, and more, to complete my analysis. In the same way that I learned from those resources, I would be very happy for my code and thought process to be used by others with the same motivation and passion to learn and try their best at coding. In contrast, I do not wish for my code and thought process to be utilized for commercial or monetary purposes.
+With the exception of the "final-dataframe.csv" file, the scripts and data files stored in this repository are licensed under the Attribution-NonCommercial Creative Commons (CC BY-NC 4.0) license. This means that others are permitted to utilize (copy, distribute, adapt, etc.) these materials as long as they provide attribution to the creator (Isabel Lewin) and do not use the material primarily for commercial advantage or monetary compensation. I chose this license as I would like for my code and analysis pipeline to be used for educational and non-profit purposes. Throughout the process of developing my script file, I relied on other resources, including online workbooks, video tutorials, coding help forums, my TAs and Professors, LLMs, and more, to complete my analysis. In the same way that I learned from those resources, I would be very happy for my code and thought process to be used by others with the same motivation and passion to learn and try their best at coding. In contrast, I do not wish for my code and thought process to be utilized for commercial or monetary purposes.
 
 _**Exception**_: "final-dataframe.csv" is not included under the CC BY-NC 4.0 license because it has not been licensed by Alex Lawson, the original creator. For that reason, I cannot place any license on it myself, and it will remain unlicensed.
 
