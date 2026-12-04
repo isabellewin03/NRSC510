@@ -10,7 +10,7 @@
 
 ### **Borealis Dataverse for this Project**
 
-To implement Open Science principles, the project's data files, project proposal, presentation materials, associated figures, and more are stored publicly in [Borealis Dataverse](https://demo.borealisdata.ca/dataverse/Dataverse-IL-NRSC510).
+To implement Open Science principles, the project's data files, project proposal, presentation materials, associated figures, and more are stored in a [Borealis Dataverse Repository](https://demo.borealisdata.ca/dataverse/Dataverse-IL-NRSC510).
 
 ### **Overview of Project Goals and Analysis Pipeline**
 
