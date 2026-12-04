@@ -27,7 +27,7 @@ library(tidyverse)
 # SET-UP AND DATA PROCESSING 
 
 # reading in synthetic data: 
-synthetic_data <- read.csv("synthetic_microglia_pc1_4.csv")
+synthetic_data <- read.csv("Synthetic_Microglia_PC1_4.csv")
 # coercing cluster variables to factors
 synthetic_data$Morphology <- factor(synthetic_data$Morphology, levels = c("ameboid", "ramified", "rod-like", "intermediate"))
 glimpse(synthetic_data)
